@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Multi-Cartas de Consórcios - CAIXA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #005CA9 0%, #0066B3 50%, #4A9FD5 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 30px;
+            position: relative;
+        }
+        
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #005CA9;
+        }
+        
+        .title-section {
+            flex: 1;
+        }
+        
+        .branding-section {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .logo-caixa {
+            width: 180px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            padding: 0;
+            background: none;
+            box-shadow: none;
+        }
+        .logo-caixa::before, .logo-caixa::after {
+            content: none !important;
+            display: none !important;
+        }
+        
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 2px solid #005CA9;
+            min-width: 150px;
+        }
+        
+        .profile-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #005CA9, #4A9FD5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            margin-bottom: 10px;
+            border: 3px solid #FF6B00;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-photo input[type="file"] {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+        
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .profile-name {
+            color: #005CA9;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .profile-title {
+            color: #666;
+            font-size: 12px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #005CA9;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+        
+        .section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .section-title {
+            color: #005CA9;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            font-weight: 600;
+            border-bottom: 2px solid #FF6B00;
+            padding-bottom: 5px;
+        }
+        
+        .input-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .input-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .input-item label {
+            color: #005CA9;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .input-item input, .input-item select {
+            padding: 10px;
+            border: 1px solid #4A9FD5;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .input-item input:focus, .input-item select:focus {
+            outline: none;
+            border-color: #FF6B00;
+            box-shadow: 0 0 0 3px rgba(255,107,0,0.1);
+        }
+        
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #005CA9 0%, #0066B3 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,92,169,0.3);
+            transition: transform 0.3s;
+            border-left: 4px solid #FF6B00;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,92,169,0.4);
+        }
+        
+        .card.success {
+            background: linear-gradient(135deg, #28a745 0%, #5cb85c 100%);
+            border-left-color: #1e7e34;
+        }
+        
+        .card.warning {
+            background: linear-gradient(135deg, #FF6B00 0%, #ff8533 100%);
+            border-left-color: #cc5600;
+        }
+        
+        .card.danger {
+            background: linear-gradient(135deg, #dc3545 0%, #e4606d 100%);
+            border-left-color: #bd2130;
+        }
+        
+        .card h3 {
+            font-size: 0.85em;
+            opacity: 0.95;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+        
+        .card .value {
+            font-size: 1.6em;
+            font-weight: bold;
+        }
+        
+        .card .sub-value {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #005CA9 0%, #0066B3 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #004080 0%, #005CA9 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,92,169,0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #5cb85c 100%);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(135deg, #1e7e34 0%, #28a745 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(40,167,69,0.4);
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-info {
+            background: #FF6B00;
+            color: white;
+        }
+        
+        .btn-info:hover {
+            background: #cc5600;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255,107,0,0.4);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #005CA9 0%, #0066B3 100%);
+            color: white;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: 500;
+            font-size: 0.85em;
+            white-space: nowrap;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        th:last-child {
+            border-right: none;
+        }
+        
+        td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.85em;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .table-input {
+            width: 100%;
+            padding: 6px;
+            border: 1px solid #4A9FD5;
+            border-radius: 4px;
+            font-size: 13px;
+            min-width: 60px;
+        }
+        
+        .table-input-small {
+            width: 100%;
+            padding: 6px;
+            border: 1px solid #4A9FD5;
+            border-radius: 4px;
+            font-size: 13px;
+            min-width: 50px;
+        }
+        
+        .table-input:focus, .table-input-small:focus {
+            outline: none;
+            border-color: #FF6B00;
+        }
+        
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+        
+        .delete-btn:hover {
+            background: #c82333;
+        }
+        
+        .result-value {
+            font-weight: bold;
+            color: #005CA9;
+            white-space: nowrap;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .info-text {
+            color: #666;
+            font-size: 0.9em;
+            font-style: italic;
+            margin-top: 5px;
+        }
+        
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        
+        .footer-brand {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #005CA9;
+            text-align: center;
+            color: #005CA9;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 1200px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header-section {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .branding-section {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            table {
+                font-size: 11px;
+            }
+            
+            th, td {
+                padding: 6px 4px;
+            }
+            
+            .table-input, .table-input-small {
+                font-size: 11px;
+                padding: 4px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .input-group {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                font-size: 10px;
+            }
+            
+            th, td {
+                padding: 5px 3px;
+            }
+            
+            .branding-section {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        .table-arrows-mobile {
+            display: none;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 10px;
+        }
+        .arrow-btn {
+            background: #005CA9;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            font-size: 2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,92,169,0.15);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .arrow-btn:active {
+            background: #003366;
+        }
+        @media (max-width: 768px) {
+            .table-arrows-mobile {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-section">
+            <div class="title-section">
+                <h1>📊 Simulador Multi-Cartas de Consórcios</h1>
+                <div class="subtitle">Sistema completo com lance embutido, recursos próprios e rendimento de reserva</div>
+            </div>
+            <div class="branding-section">
+                <div class="profile-section">
+                    <div class="profile-photo" id="profilePhoto">
+                        <input type="file" id="photoUpload" accept="image/lucas.jpeg" onchange="handlePhotoUpload(event)">
+                        <img id="profileImage" src="../image/lucas.jpeg" style="display: block;">
+                    </div>
+                    <div class="profile-title">Gerente</div>
+                    <div class="profile-name">Lucas Almeida</div>
+                </div>
+                <div class="logo-caixa"><img src="../image/logocaixa.png" alt="Logo Caixa" style="width: 160px; height: auto; display: block;"></div>
+            </div>
+        </div>
+        
+        <!-- Alertas e Status -->
+        <div id="alertContainer"></div>
+        
+        <!-- Entrada Global -->
+        <div class="section">
+            <h2 class="section-title">⚙️ Configurações Globais</h2>
+            <div class="input-group">
+                <div class="input-item">
+                    <label>Crédito Necessário (Meta)</label>
+                    <input type="number" id="creditoNecessario" value="510000" step="1000" onchange="recalcular()">
+                </div>
+                <div class="input-item">
+                    <label>Reserva Guardada</label>
+                    <input type="number" id="reservaGuardada" value="277000" step="1000" onchange="recalcular()">
+                    <span class="info-text">Valor que você tem guardado para investir</span>
+                </div>
+                <div class="input-item">
+                    <label>Rendimento Mensal da Reserva (%)</label>
+                    <input type="number" id="rendimentoReserva" value="1.0" step="0.1" min="0" onchange="recalcular()">
+                    <span class="info-text">Taxa de rendimento mensal</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cards de Resumo -->
+        <div class="summary-cards">
+            <div class="card">
+                <h3>Crédito Líquido Total</h3>
+                <div class="value" id="creditoLiquidoTotal">R$ 0,00</div>
+                <div class="sub-value" id="percentualMeta">0% da meta</div>
+            </div>
+            <div class="card" id="cardMeta">
+                <h3>Status da Meta</h3>
+                <div class="value" id="statusMeta">Não Atingida</div>
+                <div class="sub-value" id="diferencaMeta">Falta: R$ 510.000,00</div>
+            </div>
+            <div class="card">
+                <h3>Parcela Final</h3>
+                <div class="value" id="parcelaFinal">R$ 0,00</div>
+                <div class="sub-value" id="parcelaBruta">Bruta: R$ 0,00</div>
+            </div>
+            <div class="card">
+                <h3>Reserva Ajustada</h3>
+                <div class="value" id="reservaAjustada">R$ 277.000,00</div>
+                <div class="sub-value" id="rendimentoMensal">Rend.: R$ 2.770,00/mês</div>
+            </div>
+        </div>
+        
+        <!-- Botões de Ação -->
+        <div style="margin: 20px 0;">
+            <button class="btn btn-primary" onclick="adicionarCarta()">➕ Adicionar Nova Carta</button>
+            <button class="btn btn-success" onclick="exportarExcel()">📥 Exportar para Excel</button>
+            <button class="btn btn-info" onclick="carregarExemplo()">📋 Carregar Exemplo</button>
+            <button class="btn btn-danger" onclick="limparTudo()">🗑️ Limpar Tudo</button>
+        </div>
+        
+        <!-- Tabela de Cartas -->
+        <div class="section">
+            <h2 class="section-title">📋 Cartas de Consórcio</h2>
+            <div class="table-wrapper">
+                <table id="tabelaCartas">
+                    <thead>
+                        <tr>
+                            <th>Carta</th>
+                            <th>Valor (R$)</th>
+                            <th>Prazo<br>(meses)</th>
+                            <th>Lance<br>Emb. (%)</th>
+                            <th>Recursos<br>Próp. (%)</th>
+                            <th>Taxa<br>Admin (%)</th>
+                            <th>Fundo<br>Res. (%)</th>
+                            <th>Lance<br>Total (%)</th>
+                            <th>Lance<br>Emb. (R$)</th>
+                            <th>Rec.<br>Próp. (R$)</th>
+                            <th>Valor<br>Líquido (R$)</th>
+                            <th>Qtd</th>
+                            <th>Crédito<br>Líq. Total</th>
+                            <th>Taxa<br>Admin (R$)</th>
+                            <th>Fundo<br>Res. (R$)</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpoTabela">
+                    </tbody>
+                    <tfoot>
+                        <tr style="background: #f0f0f0; font-weight: bold;">
+                            <td>TOTAIS</td>
+                            <td id="totalValorCartas">R$ 0,00</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td id="totalLanceEmbutido">R$ 0,00</td>
+                            <td id="totalRecursosProprios">R$ 0,00</td>
+                            <td>-</td>
+                            <td id="totalQuantidade">0</td>
+                            <td id="totalCreditoLiquido">R$ 0,00</td>
+                            <td id="totalTaxaAdmin">R$ 0,00</td>
+                            <td id="totalFundoReserva">R$ 0,00</td>
+                            <td>-</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <div class="table-arrows-mobile">
+                <button class="arrow-btn" id="arrowLeft" aria-label="Esquerda">&#8592;</button>
+                <button class="arrow-btn" id="arrowRight" aria-label="Direita">&#8594;</button>
+            </div>
+        </div>
+        
+        <!-- Detalhes dos Cálculos -->
+        <div class="section">
+            <h2 class="section-title">📈 Detalhamento dos Cálculos</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                <div>
+                    <h4 style="color: #005CA9; margin-bottom: 10px;">Saldos e Parcelas</h4>
+                    <p><strong>Crédito Contratado Total:</strong> <span id="creditoContratado" class="result-value">R$ 0,00</span></p>
+                    <p><strong>Taxa Administração Total:</strong> <span id="taxaAdminTotal" class="result-value">R$ 0,00</span></p>
+                    <p><strong>Fundo de Reserva Total:</strong> <span id="fundoReservaTotal" class="result-value">R$ 0,00</span></p>
+                    <p><strong>Saldo Devedor Inicial:</strong> <span id="saldoDevedorInicial" class="result-value">R$ 0,00</span></p>
+                    <p><strong>Total de Lances:</strong> <span id="totalLances" class="result-value">R$ 0,00</span></p>
+                    <p><strong>Saldo Devedor Final:</strong> <span id="saldoDevedorFinal" class="result-value">R$ 0,00</span></p>
+                </div>
+                <div>
+                    <h4 style="color: #005CA9; margin-bottom: 10px;">Análise da Reserva</h4>
+                    <p><strong>Reserva Inicial:</strong> <span class="result-value">R$ <span id="reservaInicial">277.000,00</span></span></p>
+                    <p><strong>Recursos Próprios Usados:</strong> <span class="result-value">R$ <span id="rpUsados">0,00</span></span></p>
+                    <p><strong>Reserva Após RP:</strong> <span class="result-value">R$ <span id="reservaAposRP">277.000,00</span></span></p>
+                    <p><strong>Rendimento Mensal:</strong> <span class="result-value">R$ <span id="rendMensal">2.770,00</span></span></p>
+                    <p><strong>Cobertura da Parcela:</strong> <span id="coberturaParcela" class="result-value">0%</span></p>
+                    <p><strong>Prazo Médio Ponderado:</strong> <span id="prazoPonderado" class="result-value">0 meses</span></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dicas -->
+        <div class="section">
+            <h2 class="section-title">💡 Dicas para Otimização</h2>
+            <ul style="color: #666; line-height: 1.8;">
+                <li>Para <strong>reduzir a parcela final</strong>: aumente o lance embutido (quando possível), reduza recursos próprios e/ou aumente o prazo</li>
+                <li>Para <strong>atingir a meta com menos cartas</strong>: prefira cartas com maior "Valor Líquido por Carta"</li>
+                <li>O <strong>rendimento da reserva</strong> ajuda a reduzir a parcela mensal efetiva</li>
+                <li>Considere que o <strong>lance embutido</strong> é a média necessária para contemplação</li>
+                <li>Os <strong>recursos próprios</strong> saem da sua reserva guardada</li>
+                <li>Cada carta pode ter <strong>prazo, taxa admin e fundo de reserva diferentes</strong> - ajuste conforme as condições de cada grupo</li>
+                <li>A <strong>taxa de administração e fundo de reserva</strong> variam entre administradoras e grupos</li>
+            </ul>
+        </div>
+        
+        <div class="footer-brand">
+            <strong>CAIXA ECONÔMICA FEDERAL</strong> | Simulador desenvolvido para auxiliar no planejamento de consórcios
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        let cartas = [];
+        
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById('profileImage');
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                    document.getElementById('photoPlaceholder').style.display = 'none';
+                    
+                    // Salvar no localStorage
+                    localStorage.setItem('profilePhoto', e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function loadProfilePhoto() {
+            const savedPhoto = localStorage.getItem('profilePhoto');
+            if (savedPhoto) {
+                const img = document.getElementById('profileImage');
+                img.src = savedPhoto;
+                img.style.display = 'block';
+                document.getElementById('photoPlaceholder').style.display = 'none';
+            }
+        }
+        
+        function formatarMoeda(valor) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            }).format(valor);
+        }
+        
+        function formatarNumero(valor, decimais = 2) {
+            return new Intl.NumberFormat('pt-BR', {
+                minimumFractionDigits: decimais,
+                maximumFractionDigits: decimais
+            }).format(valor);
+        }
+        
+        function adicionarCarta() {
+            const novaCarta = {
+                nome: `Carta ${cartas.length + 1}`,
+                valor: 100000,
+                prazo: 180,
+                lanceEmbutido: 55,
+                recursosProprios: 1,
+                taxaAdmin: 12,
+                fundoReserva: 3,
+                quantidade: 1
+            };
+            cartas.push(novaCarta);
+            atualizarTabela();
+            recalcular();
+        }
+        
+        function removerCarta(index) {
+            if (confirm('Deseja remover esta carta?')) {
+                cartas.splice(index, 1);
+                atualizarTabela();
+                recalcular();
+            }
+        }
+        
+        function atualizarCarta(index, campo, valor) {
+            cartas[index][campo] = parseFloat(valor) || 0;
+            if (campo === 'nome') cartas[index][campo] = valor;
+            atualizarTabela();
+            recalcular();
+        }
+        
+        function atualizarTabela() {
+            const tbody = document.getElementById('corpoTabela');
+            tbody.innerHTML = '';
+            
+            cartas.forEach((carta, index) => {
+                const lanceTotal = carta.lanceEmbutido + carta.recursosProprios;
+                const lanceEmbutidoRS = carta.valor * (carta.lanceEmbutido / 100);
+                const recursosPropiosRS = carta.valor * (carta.recursosProprios / 100);
+                const valorLiquido = carta.valor - lanceEmbutidoRS;
+                const creditoLiquidoTotal = valorLiquido * carta.quantidade;
+                const taxaAdminRS = carta.valor * carta.quantidade * (carta.taxaAdmin / 100);
+                const fundoReservaRS = carta.valor * carta.quantidade * (carta.fundoReserva / 100);
+                
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><input type="text" class="table-input" value="${carta.nome}" onchange="atualizarCarta(${index}, 'nome', this.value)"></td>
+                    <td><input type="number" class="table-input" value="${carta.valor}" onchange="atualizarCarta(${index}, 'valor', this.value)" step="1000"></td>
+                    <td><input type="number" class="table-input-small" value="${carta.prazo}" onchange="atualizarCarta(${index}, 'prazo', this.value)" min="1" max="300"></td>
+                    <td><input type="number" class="table-input-small" value="${carta.lanceEmbutido}" onchange="atualizarCarta(${index}, 'lanceEmbutido', this.value)" step="0.5" min="0" max="100"></td>
+                    <td><input type="number" class="table-input-small" value="${carta.recursosProprios}" onchange="atualizarCarta(${index}, 'recursosProprios', this.value)" step="0.5" min="0" max="100"></td>
+                    <td><input type="number" class="table-input-small" value="${carta.taxaAdmin}" onchange="atualizarCarta(${index}, 'taxaAdmin', this.value)" step="0.5" min="0"></td>
+                    <td><input type="number" class="table-input-small" value="${carta.fundoReserva}" onchange="atualizarCarta(${index}, 'fundoReserva', this.value)" step="0.5" min="0"></td>
+                    <td class="result-value">${formatarNumero(lanceTotal, 2)}%</td>
+                    <td class="result-value">${formatarMoeda(lanceEmbutidoRS)}</td>
+                    <td class="result-value">${formatarMoeda(recursosPropiosRS)}</td>
+                    <td class="result-value">${formatarMoeda(valorLiquido)}</td>
+                    <td><input type="number" class="table-input-small" value="${carta.quantidade}" onchange="atualizarCarta(${index}, 'quantidade', this.value)" min="0" max="20"></td>
+                    <td class="result-value">${formatarMoeda(creditoLiquidoTotal)}</td>
+                    <td class="result-value">${formatarMoeda(taxaAdminRS)}</td>
+                    <td class="result-value">${formatarMoeda(fundoReservaRS)}</td>
+                    <td><button class="delete-btn" onclick="removerCarta(${index})">Remover</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+        
+        function recalcular() {
+            const creditoNecessario = parseFloat(document.getElementById('creditoNecessario').value) || 0;
+            const reservaGuardada = parseFloat(document.getElementById('reservaGuardada').value) || 0;
+            const rendimentoReserva = parseFloat(document.getElementById('rendimentoReserva').value) / 100 || 0;
+            
+            let totalValorCartas = 0;
+            let totalLanceEmbutido = 0;
+            let totalRecursosProprios = 0;
+            let totalCreditoLiquido = 0;
+            let totalQuantidade = 0;
+            let creditoContratadoTotal = 0;
+            let somaPrazoPonderado = 0;
+            let somaValorPonderado = 0;
+            let taxaAdminTotal = 0;
+            let fundoReservaTotal = 0;
+            
+            cartas.forEach(carta => {
+                const valorTotal = carta.valor * carta.quantidade;
+                const lanceEmbutidoRS = carta.valor * (carta.lanceEmbutido / 100) * carta.quantidade;
+                const recursosPropiosRS = carta.valor * (carta.recursosProprios / 100) * carta.quantidade;
+                const valorLiquido = (carta.valor - carta.valor * carta.lanceEmbutido / 100) * carta.quantidade;
+                const taxaAdminCarta = valorTotal * (carta.taxaAdmin / 100);
+                const fundoReservaCarta = valorTotal * (carta.fundoReserva / 100);
+                
+                totalValorCartas += valorTotal;
+                totalLanceEmbutido += lanceEmbutidoRS;
+                totalRecursosProprios += recursosPropiosRS;
+                totalCreditoLiquido += valorLiquido;
+                totalQuantidade += carta.quantidade;
+                creditoContratadoTotal += valorTotal;
+                taxaAdminTotal += taxaAdminCarta;
+                fundoReservaTotal += fundoReservaCarta;
+                
+                // Para cálculo do prazo médio ponderado
+                somaPrazoPonderado += carta.prazo * valorTotal;
+                somaValorPonderado += valorTotal;
+            });
+            
+            // Calcular prazo médio ponderado
+            const prazoPonderado = somaValorPonderado > 0 ? Math.round(somaPrazoPonderado / somaValorPonderado) : 0;
+            
+            // Cálculos agregados
+            const saldoDevedorInicial = creditoContratadoTotal + taxaAdminTotal + fundoReservaTotal;
+            const totalLances = totalLanceEmbutido + totalRecursosProprios;
+            const saldoDevedorFinal = saldoDevedorInicial - totalLances;
+            
+            // Cálculo da parcela usando prazo médio ponderado
+            const parcelaBruta = prazoPonderado > 0 ? saldoDevedorFinal / prazoPonderado : 0;
+            
+            // Reserva e rendimento
+            const reservaAjustada = reservaGuardada - totalRecursosProprios;
+            const rendimentoMensal = Math.max(reservaAjustada, 0) * rendimentoReserva;
+            const parcelaFinal = Math.max(parcelaBruta - rendimentoMensal, 0);
+            
+            // Atualizar totais na tabela
+            document.getElementById('totalValorCartas').textContent = formatarMoeda(totalValorCartas);
+            document.getElementById('totalLanceEmbutido').textContent = formatarMoeda(totalLanceEmbutido);
+            document.getElementById('totalRecursosProprios').textContent = formatarMoeda(totalRecursosProprios);
+            document.getElementById('totalCreditoLiquido').textContent = formatarMoeda(totalCreditoLiquido);
+            document.getElementById('totalQuantidade').textContent = totalQuantidade;
+            document.getElementById('totalTaxaAdmin').textContent = formatarMoeda(taxaAdminTotal);
+            document.getElementById('totalFundoReserva').textContent = formatarMoeda(fundoReservaTotal);
+            
+            // Atualizar cards
+            document.getElementById('creditoLiquidoTotal').textContent = formatarMoeda(totalCreditoLiquido);
+            const percentualMeta = creditoNecessario > 0 ? (totalCreditoLiquido / creditoNecessario * 100) : 0;
+            document.getElementById('percentualMeta').textContent = `${formatarNumero(percentualMeta, 1)}% da meta`;
+            
+            // Status da meta
+            const diferenca = creditoNecessario - totalCreditoLiquido;
+            const cardMeta = document.getElementById('cardMeta');
+            const statusMeta = document.getElementById('statusMeta');
+            const diferencaMeta = document.getElementById('diferencaMeta');
+            
+            if (diferenca <= 0) {
+                cardMeta.className = 'card success';
+                statusMeta.textContent = '✓ Meta Atingida!';
+                diferencaMeta.textContent = `Excedente: ${formatarMoeda(Math.abs(diferenca))}`;
+            } else {
+                cardMeta.className = 'card warning';
+                statusMeta.textContent = 'Não Atingida';
+                diferencaMeta.textContent = `Falta: ${formatarMoeda(diferenca)}`;
+            }
+            
+            // Parcelas
+            document.getElementById('parcelaFinal').textContent = formatarMoeda(parcelaFinal);
+            document.getElementById('parcelaBruta').textContent = `Bruta: ${formatarMoeda(parcelaBruta)}`;
+            
+            // Reserva
+            document.getElementById('reservaAjustada').textContent = formatarMoeda(reservaAjustada);
+            document.getElementById('rendimentoMensal').textContent = `Rend.: ${formatarMoeda(rendimentoMensal)}/mês`;
+            
+            // Detalhamento
+            document.getElementById('creditoContratado').textContent = formatarMoeda(creditoContratadoTotal);
+            document.getElementById('taxaAdminTotal').textContent = formatarMoeda(taxaAdminTotal);
+            document.getElementById('fundoReservaTotal').textContent = formatarMoeda(fundoReservaTotal);
+            document.getElementById('saldoDevedorInicial').textContent = formatarMoeda(saldoDevedorInicial);
+            document.getElementById('totalLances').textContent = formatarMoeda(totalLances);
+            document.getElementById('saldoDevedorFinal').textContent = formatarMoeda(saldoDevedorFinal);
+            document.getElementById('reservaInicial').textContent = formatarMoeda(reservaGuardada);
+            document.getElementById('rpUsados').textContent = formatarMoeda(totalRecursosProprios);
+            document.getElementById('reservaAposRP').textContent = formatarMoeda(reservaAjustada);
+            document.getElementById('rendMensal').textContent = formatarMoeda(rendimentoMensal);
+            document.getElementById('prazoPonderado').textContent = `${prazoPonderado} meses`;
+            
+            const cobertura = parcelaBruta > 0 ? (rendimentoMensal / parcelaBruta * 100) : 0;
+            document.getElementById('coberturaParcela').textContent = `${formatarNumero(cobertura, 1)}%`;
+            
+            // Alertas
+            mostrarAlertas(reservaAjustada, diferencaMeta);
+            
+            // Salvar no localStorage
+            salvarDados();
+        }
+        
+        function mostrarAlertas(reservaAjustada, diferencaMeta) {
+            const container = document.getElementById('alertContainer');
+            container.innerHTML = '';
+            
+            if (reservaAjustada < 0) {
+                container.innerHTML += `
+                    <div class="alert alert-danger">
+                        ⚠️ <strong>Atenção:</strong> Reserva ajustada negativa! Reduza os recursos próprios ou aumente o lance embutido.
+                    </div>
+                `;
+            }
+            
+            if (diferencaMeta <= 0) {
+                container.innerHTML += `
+                    <div class="alert alert-success">
+                        ✅ <strong>Parabéns!</strong> Meta de crédito atingida ou superada!
+                    </div>
+                `;
+            }
+        }
+        
+        function exportarExcel() {
+            const wb = XLSX.utils.book_new();
+            
+            // Preparar dados
+            const dados = [
+                ['SIMULADOR MULTI-CARTAS DE CONSÓRCIOS - CAIXA ECONÔMICA FEDERAL'],
+                ['Gerente: Lucas Almeida'],
+                [],
+                ['CONFIGURAÇÕES GLOBAIS'],
+                ['Crédito Necessário (Meta)', parseFloat(document.getElementById('creditoNecessario').value) || 0],
+                ['Reserva Guardada', parseFloat(document.getElementById('reservaGuardada').value) || 0],
+                ['Rendimento Mensal da Reserva (%)', parseFloat(document.getElementById('rendimentoReserva').value) || 0],
+                [],
+                ['CARTAS DE CONSÓRCIO'],
+                ['Carta', 'Valor (R$)', 'Prazo (meses)', 'Lance Embutido (%)', 'Recursos Próprios (%)', 'Taxa Admin (%)', 'Fundo Reserva (%)', 'Lance Total (%)', 'Lance Embutido (R$)', 'Recursos Próprios (R$)', 'Valor Líquido (R$)', 'Quantidade', 'Crédito Líquido Total', 'Taxa Admin (R$)', 'Fundo Reserva (R$)']
+            ];
+            
+            let totalValor = 0, totalLanceEmb = 0, totalRP = 0, totalCredLiq = 0, totalQtd = 0, totalTaxaAdm = 0, totalFundoRes = 0;
+            
+            cartas.forEach(carta => {
+                const lanceTotal = carta.lanceEmbutido + carta.recursosProprios;
+                const lanceEmbutidoRS = carta.valor * (carta.lanceEmbutido / 100);
+                const recursosPropiosRS = carta.valor * (carta.recursosProprios / 100);
+                const valorLiquido = carta.valor - lanceEmbutidoRS;
+                const creditoLiquidoTotal = valorLiquido * carta.quantidade;
+                const taxaAdminRS = carta.valor * carta.quantidade * (carta.taxaAdmin / 100);
+                const fundoReservaRS = carta.valor * carta.quantidade * (carta.fundoReserva / 100);
+                
+                dados.push([
+                    carta.nome,
+                    carta.valor,
+                    carta.prazo,
+                    carta.lanceEmbutido,
+                    carta.recursosProprios,
+                    carta.taxaAdmin,
+                    carta.fundoReserva,
+                    lanceTotal,
+                    lanceEmbutidoRS,
+                    recursosPropiosRS,
+                    valorLiquido,
+                    carta.quantidade,
+                    creditoLiquidoTotal,
+                    taxaAdminRS,
+                    fundoReservaRS
+                ]);
+                
+                totalValor += carta.valor * carta.quantidade;
+                totalLanceEmb += lanceEmbutidoRS * carta.quantidade;
+                totalRP += recursosPropiosRS * carta.quantidade;
+                totalCredLiq += creditoLiquidoTotal;
+                totalQtd += carta.quantidade;
+                totalTaxaAdm += taxaAdminRS;
+                totalFundoRes += fundoReservaRS;
+            });
+            
+            dados.push(['TOTAIS', totalValor, '', '', '', '', '', '', totalLanceEmb, totalRP, '', totalQtd, totalCredLiq, totalTaxaAdm, totalFundoRes]);
+            
+            // Adicionar resumo
+            dados.push([]);
+            dados.push(['RESUMO DOS CÁLCULOS']);
+            dados.push(['Crédito Líquido Total', totalCredLiq]);
+            dados.push(['Meta', parseFloat(document.getElementById('creditoNecessario').value) || 0]);
+            dados.push(['Diferença', (parseFloat(document.getElementById('creditoNecessario').value) || 0) - totalCredLiq]);
+            
+            const ws = XLSX.utils.aoa_to_sheet(dados);
+            ws['!cols'] = Array(15).fill({wch: 15});
+            
+            XLSX.utils.book_append_sheet(wb, ws, 'Simulador Consórcios');
+            XLSX.writeFile(wb, 'simulador_consorcios_caixa.xlsx');
+        }
+        
+        function carregarExemplo() {
+            cartas = [
+                { nome: 'Carta CAIXA 1', valor: 300000, prazo: 170, lanceEmbutido: 56, recursosProprios: 1, taxaAdmin: 12, fundoReserva: 3, quantidade: 2 },
+                { nome: 'Carta CAIXA 2', valor: 100000, prazo: 150, lanceEmbutido: 55, recursosProprios: 1, taxaAdmin: 10, fundoReserva: 2.5, quantidade: 1 },
+                { nome: 'Carta CAIXA 3', valor: 150000, prazo: 180, lanceEmbutido: 58, recursosProprios: 1, taxaAdmin: 15, fundoReserva: 3.5, quantidade: 1 },
+                { nome: 'Carta CAIXA 4', valor: 200000, prazo: 160, lanceEmbutido: 60, recursosProprios: 1, taxaAdmin: 11, fundoReserva: 3, quantidade: 1 },
+                { nome: 'Carta CAIXA 5', valor: 250000, prazo: 200, lanceEmbutido: 62, recursosProprios: 1, taxaAdmin: 13, fundoReserva: 4, quantidade: 1 }
+            ];
+            atualizarTabela();
+            recalcular();
+        }
+        
+        function limparTudo() {
+            if (confirm('Deseja limpar todos os dados?')) {
+                cartas = [];
+                atualizarTabela();
+                recalcular();
+            }
+        }
+        
+        function salvarDados() {
+            const dados = {
+                cartas: cartas,
+                config: {
+                    creditoNecessario: document.getElementById('creditoNecessario').value,
+                    reservaGuardada: document.getElementById('reservaGuardada').value,
+                    rendimentoReserva: document.getElementById('rendimentoReserva').value
+                }
+            };
+            localStorage.setItem('simuladorConsorcios', JSON.stringify(dados));
+        }
+        
+        function carregarDados() {
+            const dadosSalvos = localStorage.getItem('simuladorConsorcios');
+            if (dadosSalvos) {
+                const dados = JSON.parse(dadosSalvos);
+                cartas = dados.cartas || [];
+                
+                // Garantir que cartas antigas tenham os novos campos
+                cartas = cartas.map(carta => ({
+                    ...carta,
+                    taxaAdmin: carta.taxaAdmin || 12,
+                    fundoReserva: carta.fundoReserva || 3
+                }));
+                
+                if (dados.config) {
+                    document.getElementById('creditoNecessario').value = dados.config.creditoNecessario;
+                    document.getElementById('reservaGuardada').value = dados.config.reservaGuardada;
+                    document.getElementById('rendimentoReserva').value = dados.config.rendimentoReserva;
+                }
+                
+                atualizarTabela();
+                recalcular();
+            } else {
+                // Carregar exemplo inicial se não houver dados salvos
+                carregarExemplo();
+            }
+        }
+        
+        // Inicialização
+        window.onload = function() {
+            loadProfilePhoto();
+            carregarDados();
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const tableWrapper = document.querySelector('.table-wrapper');
+            const leftBtn = document.getElementById('arrowLeft');
+            const rightBtn = document.getElementById('arrowRight');
+            if (leftBtn && rightBtn && tableWrapper) {
+                leftBtn.addEventListener('click', function() {
+                    tableWrapper.scrollBy({ left: -150, behavior: 'smooth' });
+                });
+                rightBtn.addEventListener('click', function() {
+                    tableWrapper.scrollBy({ left: 150, behavior: 'smooth' });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
